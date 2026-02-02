@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peoplepedia – Free Knowledge Platform</title>
+<style>
+:root{
+ --bg:#f8f9fa;--card:#ffffff;--text:#202124;--muted:#5f6368;--blue:#1a73e8;--border:#dadce0;
+}
+body.dark{--bg:#121212;--card:#1e1e1e;--text:#eaeaea;--muted:#aaa;--blue:#4da3ff;--border:#333;}
+body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+header{text-align:center;padding:30px 20px;}
+header h1{margin:0;font-size:40px;font-weight:500;}
+header p{margin:10px 0 20px;color:var(--muted);} 
+.search{max-width:650px;margin:0 auto;display:flex;gap:10px;}
+.search input{flex:1;padding:14px 18px;border-radius:30px;border:1px solid var(--border);font-size:16px;}
+.search button{width:48px;height:48px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:18px;cursor:pointer;}
+main{max-width:1300px;margin:40px auto;padding:0 20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 1px 6px rgba(0,0,0,.12);transition:.2s;cursor:pointer;}
+.card:hover{transform:translateY(-5px);} 
+.card h3{margin:0 0 8px;font-weight:500;}
+.card p{margin:0;color:var(--muted);font-size:14px;}
+section{margin-top:60px;}
+section h2{font-weight:500;border-bottom:1px solid var(--border);padding-bottom:6px;}
+.stat{display:flex;gap:20px;flex-wrap:wrap;}
+.stat div{background:var(--card);padding:20px;border-radius:14px;flex:1;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.1);} 
+form input,form textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid var(--border);} 
+form button{padding:12px 18px;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;}
+footer{margin-top:60px;padding:30px 20px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border);} 
+@media(max-width:600px){header h1{font-size:32px;}}
+</style>
+</head>
+<body>
+<header>
+<h1>Peoplepedia</h1>
+<p>Free • Open • Human-written knowledge for everyone</p>
+<div class="search">
+<input id="search" placeholder="Search Peoplepedia" onkeyup="filterCards()">
+<button onclick="toggleDark()">🌙</button>
+</div>
+</header><main>
+<div class="grid" id="cards">
+<div class="card"><h3>Science</h3><p>Physics, chemistry, biology explained simply</p></div>
+<div class="card"><h3>Mathematics</h3><p>Formulas, proofs, tricks & concepts</p></div>
+<div class="card"><h3>History</h3><p>Indian & world history, movements</p></div>
+<div class="card"><h3>Geography</h3><p>Earth, climate, maps, environment</p></div>
+<div class="card"><h3>Technology</h3><p>Computers, mobiles, internet basics</p></div>
+<div class="card"><h3>India</h3><p>Culture, constitution, festivals</p></div>
+<div class="card"><h3>Education & Exams</h3><p>Study tips & exam preparation</p></div>
+<div class="card"><h3>Health</h3><p>Fitness, hygiene & awareness</p></div>
+<div class="card"><h3>Life Skills</h3><p>Money, time, communication</p></div>
+<div class="card"><h3>Internet Safety</h3><p>Online safety & digital manners</p></div>
+<div class="card"><h3>Daily Knowledge</h3><p>New facts every day</p></div>
+<div class="card"><h3>Contribute</h3><p>Add & share your knowledge</p></div>
+<div class="card"><h3>About</h3><p>Mission & purpose of Peoplepedia</p></div>
+</div><section>
+<h2>Platform Statistics</h2>
+<div class="stat">
+<div><h3>10+</h3><p>Knowledge Categories</p></div>
+<div><h3>Unlimited</h3><p>Future Articles</p></div>
+<div><h3>Open</h3><p>Community Contributions</p></div>
+</div>
+</section><section id="contribute">
+<h2>Contribute to Peoplepedia</h2>
+<p>Anyone can help build Peoplepedia. All content is reviewed by the admin.</p>
+<form>
+<input placeholder="Your Name">
+<input placeholder="Topic Title">
+<textarea placeholder="Write your knowledge here..." rows="5"></textarea>
+<button type="button">Submit Contribution</button>
+</form>
+</section><section>
+<h2>About Peoplepedia</h2>
+<p>Peoplepedia is a free knowledge platform inspired by Wikipedia and designed with a modern Google-style interface. Its mission is to make learning simple, open, and accessible for everyone.</p>
+</section>
+</main><footer>
+© 2026 Peoplepedia | Founder: <b>CHARAN</b><br>
+Knowledge belongs to everyone • Built for students & learners
+</footer><script>
+function toggleDark(){document.body.classList.toggle('dark');}
+function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none';});}
+</script></body>
+</html>
